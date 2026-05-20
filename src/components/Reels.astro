@@ -1,0 +1,113 @@
+---
+const IG_LINK = "https://instagram.com/shakti_hai_tu";
+
+const reels = [
+  { thumb: "/images/reel-1.svg", title: "5 Ayurvedic herbs every woman should know", url: "https://instagram.com/shakti_hai_tu" },
+  { thumb: "/images/reel-2.svg", title: "Morning ritual for hormonal balance", url: "https://instagram.com/shakti_hai_tu" },
+  { thumb: "/images/reel-3.svg", title: "Why your gut health affects your mood", url: "https://instagram.com/shakti_hai_tu" },
+  { thumb: "/images/reel-4.svg", title: "3-minute breathwork to calm anxiety", url: "https://instagram.com/shakti_hai_tu" },
+  { thumb: "/images/reel-5.svg", title: "Yoga poses that help with PCOS", url: "https://instagram.com/shakti_hai_tu" },
+  { thumb: "/images/reel-6.svg", title: "Anti-inflammatory foods for women", url: "https://instagram.com/shakti_hai_tu" },
+];
+---
+<section id="reels" class="section reels" style="background: var(--gradient-soft);">
+  <div class="container">
+    <div class="reels-header">
+      <span class="section-label">Health Content</span>
+      <h2 class="section-title">Healing wisdom, short & sweet</h2>
+      <p class="section-subtitle">Watch our latest reels on natural healing, Ayurveda, and women's wellness.</p>
+    </div>
+    <div class="reels-grid">
+      {reels.map((r) => (
+        <a href={r.url} target="_blank" rel="noopener" class="reel-card">
+          <div class="reel-thumb">
+            <img src={r.thumb} alt={r.title} onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+            <div class="reel-placeholder">
+              <span>🎬</span>
+            </div>
+            <div class="reel-play">
+              <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+          <div class="reel-title">{r.title}</div>
+        </a>
+      ))}
+    </div>
+    <div class="reels-cta">
+      <a href={IG_LINK} target="_blank" rel="noopener" class="btn btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        View All Reels on Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+.reels-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.reels-header .section-subtitle { margin: 0 auto; }
+.reels-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 40px;
+}
+.reel-card {
+  display: block;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.reel-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.reel-thumb {
+  aspect-ratio: 9/16;
+  background: var(--gradient-soft);
+  position: relative;
+  overflow: hidden;
+}
+.reel-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.reel-placeholder {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  background: var(--gradient-soft);
+}
+.reel-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.25);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.reel-card:hover .reel-play { opacity: 1; }
+.reel-play svg { filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4)); }
+.reel-title {
+  padding: 12px 14px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+}
+.reels-cta { text-align: center; }
+@media (max-width: 900px) {
+  .reels-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .reels-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+}
+</style>

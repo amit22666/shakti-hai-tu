@@ -1,0 +1,120 @@
+---
+const testimonials = [
+  {
+    quote: "I struggled with PCOS for 6 years and tried everything. This community introduced me to Ayurvedic approaches I had never heard of. Within 3 months, my cycles became regular for the first time.",
+    name: "Ritika S.",
+    location: "Pune",
+    emoji: "🌸",
+  },
+  {
+    quote: "The doctors here actually listen. Dr. Priya spent 30 minutes explaining how my gut health was connected to my anxiety. No doctor had ever made that connection for me before.",
+    name: "Deepa M.",
+    location: "Bangalore",
+    emoji: "🌿",
+  },
+  {
+    quote: "I was hesitant to talk about my health issues openly, but this community is so warm and non-judgmental. I've learned more here in 2 months than I did in years of googling symptoms.",
+    name: "Sunita R.",
+    location: "Delhi",
+    emoji: "💛",
+  },
+];
+---
+<section class="section testimonials">
+  <div class="container">
+    <div class="t-header">
+      <span class="section-label">Community Voices</span>
+      <h2 class="section-title">Real women, real healing</h2>
+    </div>
+    <div class="t-grid">
+      {testimonials.map((t) => (
+        <div class="card t-card">
+          <div class="t-quote-icon">"</div>
+          <p class="t-quote">{t.quote}</p>
+          <div class="t-author">
+            <div class="t-avatar">{t.emoji}</div>
+            <div>
+              <div class="t-name">{t.name}</div>
+              <div class="t-location">{t.location}</div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.t-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.t-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.t-card { position: relative; }
+.t-quote-icon {
+  font-size: 4rem;
+  line-height: 1;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-family: Georgia, serif;
+  margin-bottom: -12px;
+}
+.t-quote {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+.t-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.t-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--gradient-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+.t-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+.t-location {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.t-note {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  background: var(--gradient-soft);
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border);
+}
+.t-note code {
+  font-family: monospace;
+  background: rgba(194,24,91,0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--rose);
+}
+@media (max-width: 900px) {
+  .t-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+}
+</style>

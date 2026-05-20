@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/global.css';
+const WA_LINK = "https://chat.whatsapp.com/Ep9tVjGvP209rY5p6Hptxp";
+---
+<Layout title="Page Not Found — Shakti Hai Tu">
+  <div class="notfound">
+    <div class="nf-inner">
+      <div class="nf-emoji">🌸</div>
+      <h1>Page not found</h1>
+      <p>The page you're looking for doesn't exist.<br />Let's get you back to your healing journey.</p>
+      <div class="nf-actions">
+        <a href="/" class="btn btn-primary">Back to Home</a>
+        <a href={WA_LINK} target="_blank" rel="noopener" class="btn btn-whatsapp">Join Community</a>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+.notfound {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gradient-soft);
+  text-align: center;
+  padding: 32px;
+}
+.nf-inner { max-width: 480px; }
+.nf-emoji { font-size: 5rem; margin-bottom: 20px; }
+h1 { font-size: 2rem; font-weight: 800; margin-bottom: 12px; color: var(--text); }
+p { color: var(--text-muted); line-height: 1.7; margin-bottom: 32px; }
+.nf-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+</style>

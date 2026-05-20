@@ -1,0 +1,126 @@
+---
+const faqs = [
+  {
+    q: "Is Shakti Hai Tu free to join?",
+    a: "Yes, completely free. Our community on WhatsApp and Instagram is open to all women and their well-wishers — no fees, no subscriptions.",
+  },
+  {
+    q: "Who can join the community?",
+    a: "Any woman seeking natural health guidance is welcome, as are partners, family members, and well-wishers who support women's health journeys.",
+  },
+  {
+    q: "Are the doctors on the platform verified?",
+    a: "Yes. All doctors and health practitioners in our community are verified before being featured. We prioritize holistic and integrative health experts.",
+  },
+  {
+    q: "What kind of health topics are covered?",
+    a: "We cover women's hormonal health, gut health, PCOS, thyroid issues, mental wellness, Ayurveda, nutrition, yoga therapy, and general natural healing practices.",
+  },
+  {
+    q: "Is my information kept private?",
+    a: "Absolutely. You can participate anonymously. We do not share personal information and our community guidelines strictly enforce respectful, confidential conversations.",
+  },
+  {
+    q: "How do I get started?",
+    a: "Simply click the 'Join Community' button to join our WhatsApp group, or follow us on Instagram. That's it — you're part of the family!",
+  },
+];
+---
+<section id="faq" class="section faq">
+  <div class="container">
+    <div class="faq-header">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">Common questions answered</h2>
+    </div>
+    <div class="faq-list">
+      {faqs.map((f, i) => (
+        <div class="faq-item" id={`faq-${i}`}>
+          <button class="faq-question" aria-expanded="false" aria-controls={`faq-answer-${i}`}>
+            <span>{f.q}</span>
+            <span class="faq-chevron">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </button>
+          <div class="faq-answer" id={`faq-answer-${i}`} hidden>
+            <p>{f.a}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.faq-question').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.faq-question').forEach((b) => {
+        b.setAttribute('aria-expanded', 'false');
+        const ans = document.getElementById(b.getAttribute('aria-controls')!);
+        if (ans) ans.hidden = true;
+        b.closest('.faq-item')?.classList.remove('open');
+      });
+      if (!expanded) {
+        btn.setAttribute('aria-expanded', 'true');
+        const ans = document.getElementById(btn.getAttribute('aria-controls')!);
+        if (ans) ans.hidden = false;
+        btn.closest('.faq-item')?.classList.add('open');
+      }
+    });
+  });
+</script>
+
+<style>
+.faq-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.faq-list {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.faq-item {
+  background: #fff;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+.faq-item.open { border-color: var(--rose-light); }
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  text-align: left;
+  font-family: var(--font);
+  transition: color 0.15s;
+}
+.faq-question:hover { color: var(--rose); }
+.faq-item.open .faq-question { color: var(--rose); }
+.faq-chevron {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: transform 0.25s;
+}
+.faq-item.open .faq-chevron { transform: rotate(180deg); color: var(--rose); }
+.faq-answer {
+  padding: 0 24px 20px;
+}
+.faq-answer p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+</style>

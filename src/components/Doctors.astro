@@ -1,0 +1,127 @@
+---
+const doctors = [
+  {
+    name: "Dr. Priya Sharma",
+    specialty: "Ayurveda & Women's Health",
+    bio: "15+ years of experience in classical Ayurveda with a focus on hormonal balance, PCOS, and reproductive wellness. She believes every woman's body has the wisdom to heal itself.",
+    photo: "/images/doctor-1.svg",
+    emoji: "🌿",
+  },
+  {
+    name: "Dr. Meera Nair",
+    specialty: "Nutritionist & Gut Health",
+    bio: "A functional nutritionist specialising in gut-hormone connection and anti-inflammatory diets for women. She has helped 2000+ women reverse lifestyle conditions through food.",
+    photo: "/images/doctor-2.svg",
+    emoji: "🥗",
+  },
+  {
+    name: "Dr. Ananya Kulkarni",
+    specialty: "Yoga Therapy & Mind-Body Healing",
+    bio: "Certified yoga therapist and mindfulness coach with expertise in stress-related disorders, thyroid health, and nervous system regulation through breathwork and movement.",
+    photo: "/images/doctor-3.svg",
+    emoji: "🧘‍♀️",
+  },
+];
+---
+<section id="doctors" class="section doctors">
+  <div class="container">
+    <div class="doctors-header">
+      <span class="section-label">Our Experts</span>
+      <h2 class="section-title">Meet your healing guides</h2>
+      <p class="section-subtitle">Verified holistic health practitioners who are part of our community — here to guide, not just treat.</p>
+    </div>
+    <div class="doctors-grid">
+      {doctors.map((d) => (
+        <div class="card doctor-card">
+          <div class="doctor-photo-wrap">
+            <img src={d.photo} alt={d.name} onerror={`this.style.display='none'; this.nextElementSibling.style.display='flex'`} />
+            <div class="doctor-photo-placeholder">
+              <span>{d.emoji}</span>
+            </div>
+          </div>
+          <div class="doctor-info">
+            <h3 class="doctor-name">{d.name}</h3>
+            <div class="doctor-specialty">{d.specialty}</div>
+            <p class="doctor-bio">{d.bio}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.doctors-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+.doctors-header .section-subtitle { margin: 0 auto; }
+.doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.doctor-card { padding: 0; overflow: hidden; }
+.doctor-photo-wrap {
+  aspect-ratio: 4/3;
+  background: var(--gradient-soft);
+  overflow: hidden;
+  position: relative;
+}
+.doctor-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.doctor-photo-placeholder {
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  background: var(--gradient-soft);
+  display: none;
+}
+.doctor-info { padding: 24px; }
+.doctor-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.doctor-specialty {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--rose);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.doctor-bio {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.doctors-note {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  background: var(--gradient-soft);
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border);
+}
+.doctors-note code {
+  font-family: monospace;
+  background: rgba(194,24,91,0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--rose);
+}
+@media (max-width: 900px) {
+  .doctors-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .doctors-grid { grid-template-columns: 1fr; }
+}
+</style>

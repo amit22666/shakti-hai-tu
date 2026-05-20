@@ -22,3 +22,11 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# netlify cli cache
+.netlify/
+
+# planning/prompt files
+prompt.txt
+tech_promt.txt
+topic_information.txt

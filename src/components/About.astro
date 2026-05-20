@@ -1,0 +1,118 @@
+---
+---
+<section id="about" class="section about">
+  <div class="container about-inner">
+    <div class="about-image">
+      <div class="founder-frame">
+        <img src="/images/founder.svg" alt="Saumya — Founder of Shakti Hai Tu" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+        <div class="founder-placeholder" style="display:none">
+          <span>🌸</span>
+          <p>Saumya</p>
+          <small>Add founder photo to<br/>/public/images/founder.jpg</small>
+        </div>
+      </div>
+      <div class="founder-badge">
+        <span class="badge-icon">✨</span>
+        <div>
+          <div class="badge-name">Saumya</div>
+          <div class="badge-role">Founder, Shakti Hai Tu</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-content">
+      <span class="section-label">Our Story</span>
+      <h2 class="section-title">Healing begins with<br />being heard</h2>
+      <p class="about-text">
+        Shakti Hai Tu was born from a simple belief — every woman deserves a safe space to talk about her health, without judgment, without shame, and without barriers.
+      </p>
+      <p class="about-text">
+        Founded by Saumya, our community brings together women and their well-wishers to explore 360° natural healing — combining holistic health wisdom, expert guidance from verified doctors, and the strength of sisterhood.
+      </p>
+      <p class="about-text">
+        Whether you're navigating hormonal health, stress, gut issues, or simply seeking a community that understands — you've found your people.
+      </p>
+      <div class="about-values">
+        <div class="value-pill">🌿 Holistic Care</div>
+        <div class="value-pill">🤝 Community First</div>
+        <div class="value-pill">🔒 Safe Space</div>
+        <div class="value-pill">💛 Free & Open</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 72px;
+  align-items: center;
+}
+.about-image { position: relative; }
+.founder-frame {
+  border-radius: 32px;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  background: var(--gradient-soft);
+  border: 1px solid var(--border);
+}
+.founder-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.founder-placeholder {
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 32px;
+}
+.founder-placeholder span { font-size: 4rem; }
+.founder-placeholder p { font-weight: 700; font-size: 1.1rem; color: var(--rose); margin: 0; }
+.founder-badge {
+  position: absolute;
+  bottom: 24px;
+  right: -24px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.badge-icon { font-size: 1.5rem; }
+.badge-name { font-weight: 700; font-size: 0.95rem; color: var(--text); }
+.badge-role { font-size: 0.78rem; color: var(--text-muted); }
+.about-text {
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  line-height: 1.75;
+}
+.about-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+.value-pill {
+  background: var(--gradient-soft);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--mauve);
+}
+@media (max-width: 900px) {
+  .about-inner { grid-template-columns: 1fr; gap: 40px; }
+  .founder-badge { right: 16px; }
+}
+</style>

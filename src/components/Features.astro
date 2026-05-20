@@ -1,0 +1,88 @@
+---
+const features = [
+  {
+    icon: "👭",
+    title: "Supportive Community",
+    desc: "Connect with thousands of women who understand your journey. Share, ask, and grow together in a warm, judgment-free space.",
+  },
+  {
+    icon: "👩‍⚕️",
+    title: "Expert Doctors",
+    desc: "Access verified holistic health doctors who provide guidance on Ayurveda, nutrition, yoga therapy, and more.",
+  },
+  {
+    icon: "🌿",
+    title: "360° Natural Healing",
+    desc: "Explore whole-body wellness — from diet and herbs to mindset and lifestyle — tailored for women's unique health needs.",
+  },
+  {
+    icon: "🔒",
+    title: "Safe Conversations",
+    desc: "Discuss sensitive topics about hormones, mental health, reproductive wellness, and more in a completely safe environment.",
+  },
+  {
+    icon: "📚",
+    title: "Health Content",
+    desc: "Curated reels, posts, and articles on natural healing practices, updated regularly by our experts and community.",
+  },
+  {
+    icon: "💛",
+    title: "Well-Wisher Network",
+    desc: "Family and friends can join too — helping you navigate your healing journey with the people who care about you.",
+  },
+];
+---
+<section class="section features" style="background: var(--gradient-soft);">
+  <div class="container">
+    <div class="features-header">
+      <span class="section-label">Why Join</span>
+      <h2 class="section-title">Everything you need to heal naturally</h2>
+      <p class="section-subtitle">A complete platform built around women's wellbeing — not algorithms, not ads. Just healing.</p>
+    </div>
+    <div class="features-grid">
+      {features.map((f) => (
+        <div class="card feature-card">
+          <div class="feature-icon">{f.icon}</div>
+          <h3 class="feature-title">{f.title}</h3>
+          <p class="feature-desc">{f.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.features-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+.features-header .section-subtitle { margin: 0 auto; }
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.feature-card { text-align: center; }
+.feature-icon {
+  font-size: 2.4rem;
+  margin-bottom: 16px;
+  display: block;
+}
+.feature-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+.feature-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+@media (max-width: 900px) {
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .features-grid { grid-template-columns: 1fr; }
+}
+</style>

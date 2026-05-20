@@ -1,0 +1,102 @@
+---
+const steps = [
+  {
+    number: "01",
+    icon: "👤",
+    title: "Create Your Profile",
+    desc: "Sign up for free. A safe, anonymous profile — share only what you're comfortable with.",
+  },
+  {
+    number: "02",
+    icon: "💬",
+    title: "Join the Conversation",
+    desc: "Ask questions, share experiences, and get guidance from our community and expert doctors.",
+  },
+  {
+    number: "03",
+    icon: "🌱",
+    title: "Heal & Grow",
+    desc: "Discover personalized natural remedies, practices, and a support network that walks with you.",
+  },
+];
+---
+<section class="section how" style="background: var(--gradient-soft);">
+  <div class="container">
+    <div class="how-header">
+      <span class="section-label">How It Works</span>
+      <h2 class="section-title">Your healing journey, simplified</h2>
+    </div>
+    <div class="how-steps">
+      {steps.map((s, i) => (
+        <div class="how-step">
+          <div class="step-number">{s.number}</div>
+          <div class="step-icon">{s.icon}</div>
+          <h3 class="step-title">{s.title}</h3>
+          <p class="step-desc">{s.desc}</p>
+          {i < steps.length - 1 && <div class="step-arrow">→</div>}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.how-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+.how-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  position: relative;
+}
+.how-step {
+  text-align: center;
+  position: relative;
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 40px 28px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+.step-number {
+  font-size: 3.5rem;
+  font-weight: 900;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 12px;
+  opacity: 0.3;
+}
+.step-icon {
+  font-size: 2.4rem;
+  margin-bottom: 16px;
+}
+.step-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+.step-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+.step-arrow {
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  color: var(--rose-light);
+  z-index: 2;
+}
+@media (max-width: 768px) {
+  .how-steps { grid-template-columns: 1fr; }
+  .step-arrow { display: none; }
+}
+</style>

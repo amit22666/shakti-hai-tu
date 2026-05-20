@@ -1,0 +1,48 @@
+---
+const stats = [
+  { value: "578+", label: "Community Members" },
+  { value: "360°", label: "Natural Healing" },
+  { value: "60+", label: "Health Posts" },
+  { value: "100%", label: "Free to Join" },
+];
+---
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      {stats.map((s) => (
+        <div class="stat-item">
+          <div class="stat-value">{s.value}</div>
+          <div class="stat-label">{s.label}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.stats {
+  background: var(--gradient);
+  padding: 48px 0;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  text-align: center;
+}
+.stat-value {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-label {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.8);
+  font-weight: 500;
+}
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+}
+</style>
